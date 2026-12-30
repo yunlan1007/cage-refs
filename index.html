@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#113b43">
+<title>笼中飞车的动力学分析 · 参考文献</title>
+<style>
+:root{color-scheme:light;--ink:#112f37;--accent:#006a64;--muted:#52666d;--line:#d9e5e4;--serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-text-size-adjust:100%}
+h1,h2,p,ol{margin:0}
+.wrap{max-width:58rem;margin:0 auto;padding:0 clamp(1.125rem,5vw,3.5rem)}
+header{background:#113b43;color:#fff;overflow:hidden}
+.banner{min-height:12rem;display:flex;position:relative;align-items:center;padding-block:2.6rem}
+.kicker{font-size:.95rem;letter-spacing:.16em;color:#b6e8de;display:flex;align-items:center;gap:.72rem}
+.kicker:before{content:"";width:1.55rem;height:2px;background:#b6e8de}
+h1{font:700 clamp(1.65rem,4.2vw,2.65rem)/1.38 var(--serif);letter-spacing:.025em;margin-top:.6rem;text-wrap:balance}
+h1 span{white-space:nowrap}
+.globe{position:absolute;top:50%;right:5%;transform:translateY(-50%) rotate(-21deg);border:1px solid #98d4c4;border-radius:50%;width:9.5rem;height:9.5rem;background:radial-gradient(circle at 65% 26%,#76cdb32e,transparent 60%)}
+.globe i{position:absolute;inset:0;border:1px solid #81baae99;border-radius:50%}
+.globe i:nth-child(1){inset:0 32%}
+.globe i:nth-child(2){inset:0 11%}
+.globe i:nth-child(3){inset:32% 0}
+.globe i:nth-child(4){inset:12% 0}
+.globe i:nth-child(5){inset:35% -1px;transform:rotate(-27deg);border:2px solid #e9c981}
+.globe i:nth-child(5):after{content:"";height:.66rem;width:.66rem;background:#ffd789;border-radius:50%;position:absolute;top:10%;right:12%;box-shadow:0 0 0 3px #113b43}
+.globe:before,.globe:after{content:"";position:absolute;left:50%;top:-10%;height:120%;border-left:1px dashed #81baae90}
+.globe:after{transform:rotate(90deg)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding-block:.85rem;border-bottom:2px solid var(--ink);gap:.3rem}
+.toolbar strong{font-size:1.1rem}
+.toolbar small{margin-left:.6rem;font-size:.875rem;font-weight:400;color:var(--muted)}
+ol{list-style:none;padding:0}
+li{padding-block:1.6rem;display:grid;grid-template-columns:2.4rem 1fr max-content;align-items:start;column-gap:.5rem;border-bottom:1px solid var(--line)}
+.num{font:600 1.05rem/1.9 Georgia,serif;color:var(--accent);font-variant-numeric:tabular-nums}
+h2{font-size:1.23rem;line-height:1.55;font-weight:650;letter-spacing:.02em}
+.author{margin-top:.3rem}
+.meta{color:var(--muted);font-size:.96rem;line-height:1.6;margin-top:.06rem}
+.note{margin-top:.35rem;color:#465f64;font-size:.89rem}
+.actions{display:flex;align-items:center;gap:1rem;align-self:center}
+a,button{font:inherit;display:inline-flex;align-items:center;justify-content:center;background:none;color:var(--accent);cursor:pointer;border:0;padding:0;min-height:2.75rem;font-size:.93rem;font-weight:600;text-decoration:none;white-space:nowrap}
+a{background:#e4f4ef;padding:.45rem 1.05rem;border-radius:.42rem;min-width:7rem}
+button{padding:.3rem .15rem;gap:.48rem}
+button:before{content:"";display:inline-block;width:.69rem;height:.83rem;box-shadow:-.18rem .18rem 0 -.08rem #fff,-.18rem .18rem 0 0 currentColor;border:1.5px solid currentColor;border-radius:.15rem;transform:translateY(-.08rem)}
+button[hidden]{display:none}
+a:hover{background:#cfece4}
+button:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #d4891b;outline-offset:3px}
+footer{font-size:.9rem;color:var(--muted);padding:1.2rem 0 2.5rem;line-height:1.8}
+#notice{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);max-width:90%;background:#113b43;color:white;padding:.7rem 1.1rem;border-radius:.5rem;z-index:4;white-space:nowrap;box-shadow:0 2px 12px #0a36332b}
+#notice:empty{display:none}
+#manual{position:fixed;inset:0;background:#0d232e80;z-index:5;padding:1rem;align-items:center;justify-content:center}
+#manual:not([hidden]){display:flex}
+.sheet{max-width:32rem;width:100%;padding:1.3rem;background:white;border-radius:.7rem}
+.sheet button:before{display:none}
+.sheet textarea{font:inherit;display:block;width:100%;height:30vh;margin:.8rem auto;padding:.7rem;border:1px solid #91a8a6;border-radius:.3rem;background:#f6faf9;color:var(--ink)}
+@media(max-width:46rem){
+li{grid-template-columns:1.9rem 1fr;row-gap:.78rem;padding-block:1.2rem}
+.actions{grid-column:2;gap:1.35rem}
+h2{font-size:1.14rem}
+.num{font-size:1rem}
+.banner{min-height:10rem;padding-block:1.8rem}
+.globe{width:7.4rem;height:7.4rem}
+}
+@media(max-width:33rem){
+h1 span{display:block}h1{line-height:1.25;font-size:1.77rem}
+.globe{width:28vw;height:28vw;right:7%}
+.kicker{font-size:.875rem}
+.toolbar{padding-block:.6rem}
+li{column-gap:.3rem;grid-template-columns:1.65rem 1fr}
+.toolbar small{margin-left:.4rem}
+}
+@media(max-width:22rem){.toolbar small{display:none}.globe{right:4%}.actions{gap:.85rem}h1{font-size:1.52rem}}
+@media print{header{background:none;color:var(--ink)}.banner{min-height:0;padding-block:1rem}.globe,button,.kicker,footer,.actions{display:none}li{break-inside:avoid;padding-block:.9rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap banner">
+    <div><p class="kicker">理论力学</p><h1><span>笼中飞车的</span><span>动力学分析</span></h1></div>
+    <div class="globe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</header>
+<main class="wrap">
+<div class="toolbar"><div><strong id="heading">参考文献</strong><small>共 5 条</small></div><button hidden id="all" type="button">复制全部题录</button></div>
+<ol role="list" aria-labelledby="heading">
+<li data-cite="刘延柱. 飞车走壁的动力学[J]. 力学与实践, 2014, 36(2): 246-248. DOI: 10.6052/1000-0879-12-171.">
+  <span class="num">[1]</span>
+  <div><h2>飞车走壁的动力学</h2><p class="author">刘延柱</p><p class="meta">力学与实践，2014，36(2)，246–248 页</p><p class="note">DOI 10.6052/1000-0879-12-171</p></div>
+  <div class="actions"><a href="https://pubs.cstam.org.cn/data/article/mie/preview/pdf/20140224.pdf">原文 PDF</a></div>
+</li>
+<li data-cite="苗英恺. 环球飞车的动力学分析[J]. 大学物理, 2016, 35(5): 5-7.">
+  <span class="num">[2]</span>
+  <div><h2>环球飞车的动力学分析</h2><p class="author">苗英恺</p><p class="meta">大学物理，2016，35(5)，5–7 页</p></div>
+  <div class="actions"><a href="https://dxwl.bnu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=7027">原文 PDF</a></div>
+</li>
+<li data-cite="樊莉, 孙慧. “飞车走壁”的力学分析[J]. 大学物理, 2012, 31(7): 24-25.">
+  <span class="num">[3]</span>
+  <div><h2>“飞车走壁”的力学分析</h2><p class="author">樊莉、孙慧</p><p class="meta">大学物理，2012，31(7)，24–25 页</p><p class="note">在当期目录中找到第 24 页的文章，点击 PDF。</p></div>
+  <div class="actions"><a href="https://dxwl.bnu.edu.cn/CN/volumn/volumn_1177.shtml">期刊目录</a></div>
+</li>
+<li data-cite="刘延柱, 朱本华, 杨海兴. 理论力学[M]. 第3版. 北京: 高等教育出版社, 2009.">
+  <span class="num">[4]</span>
+  <div><h2>理论力学（第 3 版）</h2><p class="author">刘延柱、朱本华、杨海兴</p><p class="meta">北京，高等教育出版社，2009</p><p class="note">ISBN 978-7-04-024877-7</p></div>
+  <div class="actions"><a href="https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=59cdaa9bba9eb884cf81bb4c">出版社书目</a></div>
+</li>
+<li data-cite="张怀华, 石翔. 探寻环球飞车表演的极限高度[J]. 中学物理教学参考, 2011(10): 28.">
+  <span class="num">[5]</span>
+  <div><h2>探寻环球飞车表演的极限高度</h2><p class="author">张怀华、石翔</p><p class="meta">中学物理教学参考，2011 年第 10 期，第 28 页</p><p class="note">引文见《环球飞车的动力学分析》第 7 页参考文献 [2]。</p></div>
+  <div class="actions"><a href="https://dxwl.bnu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=7027#page=3">引文出处</a></div>
+</li>
+</ol>
+<footer>如果微信内无法预览 PDF，可点击右上角菜单，选择在浏览器中打开。</footer>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="manual" role="dialog" aria-modal="true" aria-labelledby="label" hidden>
+<div class="sheet"><label for="text" id="label">请长按下方文字复制题录</label><textarea id="text" readonly></textarea><button type="button" id="close">关闭</button></div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('manual'), field=document.getElementById('text'),
+      notice=document.getElementById('notice'), all=document.getElementById('all'), timer, previous;
+  function copied(){
+    clearTimeout(timer);
+    notice.textContent='题录已复制';
+    timer=setTimeout(function(){notice.textContent='';},1900);
+  }
+  function manual(s){
+    previous=document.activeElement;
+    field.value=s;box.hidden=false;field.focus();field.select();
+    field.setSelectionRange(0,s.length);
+  }
+  function copy(s){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(s).then(copied,function(){manual(s);});
+        return;
+      }
+    }catch(e){}
+    manual(s);
+  }
+  function closeBox(){box.hidden=true;if(previous)previous.focus();}
+  document.getElementById('close').onclick=closeBox;
+  box.onclick=function(e){if(e.target===box)closeBox();};
+  box.onkeydown=function(e){
+    if(e.key==='Escape')closeBox();
+    if(e.key==='Tab'){e.preventDefault();(document.activeElement===field?document.getElementById('close'):field).focus();}
+  };
+  var full=[];
+  Array.prototype.forEach.call(document.querySelectorAll('li[data-cite]'),function(row,i){
+    var title=row.querySelector('h2').textContent, citation=row.getAttribute('data-cite'),
+        a=row.querySelector('a'), b=document.createElement('button');
+    full.push('['+(i+1)+'] '+citation);
+    a.setAttribute('aria-label',title+'，'+a.textContent);
+    b.type='button'; b.textContent='复制题录'; b.setAttribute('aria-label','复制题录，'+title);
+    b.onclick=function(){copy(citation);}; row.querySelector('.actions').appendChild(b);
+  });
+  all.onclick=function(){copy(full.join('\n'));};all.hidden=false;
+})();
+</script>
+</body>
+</html>
